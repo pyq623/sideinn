@@ -33,3 +33,7 @@ Qwen4 架构预览：qwen4-preview/index.html（Qwen3.8-Flash-Next，不是 Qwen
 构建：python3 model-architecture/build-qwen4.py；模板：qwen4-preview/template.html。
 复刻依据官方小红书第 2 张图 / 技术报告 Figure 1；改进版明确 48 层、第 2 层单次接入与四条 Expanded Residual 分支。
 来源与固定配置见 sources.json、config.snapshot.json。GR Read 已包含归一化，不要额外添加 pre-normalization。
+
+Qwen4-35B-A3B：qwen4-35b-a3b/index.html（Qwen4 首个开源权重模型，Apache-2.0）。
+构建：python3 model-architecture/build-qwen4-35b.py；模板：qwen4-35b-a3b/template.html。
+40 层语言主干（30 GDN Layer + 10 QSA Layer）、256 选 8 + 1 共享 MoE、第 2 层 20B N-gram Embedding Layer 与原生 1M 上下文；来源与固定配置见 qwen4-35b-a3b/sources.json、config.snapshot.json。

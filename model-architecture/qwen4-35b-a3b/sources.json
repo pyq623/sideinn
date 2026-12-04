@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-04",
+  "model": "Qwen4-35B-A3B",
+  "scope": "Qwen4 首个开源权重模型 · 40 层混合语言主干（含 27 层 Vision Encoder 与 1 层 MTP Modules）",
+  "license": "Apache-2.0",
+  "revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+  "config": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c06f0c19d9411aba77f8d5948f69ae825c7161cb/config.json",
+  "model_card": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "blog": "https://qwen.ai/blog?id=qwen4-max",
+  "reference_layout": "沿用 Qwen4 官方 Figure 1 构图，按 Qwen4-35B-A3B 固定版本 config.json 展开"
+}

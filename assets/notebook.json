@@ -181,6 +181,28 @@
     "readLabel": "查看架构图"
   },
   {
+    "id": "architecture-qwen4-35b-a3b",
+    "coverLabel": "QWEN4",
+    "href": "./model-architecture/qwen4-35b-a3b/",
+    "title": "Qwen4-35B-A3B 架构图",
+    "english": "Qwen4 Open MoE · GDN + QSA + GR · 1M Context",
+    "category": "模型架构",
+    "tags": [
+      "Qwen4-35B-A3B",
+      "Qwen4",
+      "Gated DeltaNet",
+      "QSA",
+      "Gated Residual",
+      "N-gram Embedding Layer",
+      "1M 上下文"
+    ],
+    "summary": "Qwen4 首个开源权重模型：40 层混合主干（30 GDN + 10 QSA）、4 分支 Expanded Residual、256 选 8 + 1 共享 MoE、第 2 层 20B N-gram Embedding Layer 与原生 1M 上下文，附与 Qwen3.8-Flash-Next 及 Qwen3.6 对照表。",
+    "updated": "2026-12-04",
+    "details": "35B+20B / 3B 激活 · 2 版结构图 · 参数对照",
+    "coverFooter": "QWEN4 OPEN ARCHITECTURE",
+    "readLabel": "查看架构图"
+  },
+  {
     "id": "architecture-qwen4-preview",
     "coverLabel": "QWEN3.8",
     "href": "./model-architecture/qwen4-preview/",
