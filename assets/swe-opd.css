@@ -1,0 +1,22 @@
+/* Keep diagram labels readable without widening the page on small screens. */
+body[data-note-id="swe-opd"] img[src$="/topk_ablation_wrap.svg"],
+body[data-note-id="swe-opd"] img[src$="/logratio_distribution_wrap.svg"] {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+@media (max-width: 800px) {
+  body[data-note-id="swe-opd"] .note-figure {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  body[data-note-id="swe-opd"] .note-figure img {
+    min-width: 850px;
+  }
+
+  body[data-note-id="swe-opd"] img[src$="/topk_ablation_wrap.svg"],
+  body[data-note-id="swe-opd"] img[src$="/logratio_distribution_wrap.svg"] {
+    min-width: 520px;
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "paper": "SWE-OPD: On-Policy Distillation for Agentic Coding",
+  "version": "arXiv:2611.21020v1",
+  "authors": "Yuhang He et al.",
+  "source_license": "arXiv.org perpetual non-exclusive license",
+  "rights": "Original figures belong to the paper's rights holders; no relicensing is implied.",
+  "purpose": "Attributed figure excerpts accompanying Chinese research commentary.",
+  "assets": [
+    {
+      "figure": 1,
+      "file": "OPD_online_offline_distillationv2.png",
+      "url": "https://arxiv.org/html/2611.21020v1/OPD_online_offline_distillationv2.png",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#S3.F1",
+      "sha256": "66503942dabf3bdced65027908fc744115042e985d11d40f532797d514533da7",
+      "bytes": 255492
+    },
+    {
+      "figure": 2,
+      "file": "topk_ablation_wrap.svg",
+      "url": "https://arxiv.org/html/2611.21020v1/topk_ablation_wrap.svg",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#S4.F2",
+      "sha256": "e14e26e7506884be938cc3fe0a732ff1936017db701b0dc89e9de6c601522c5b",
+      "bytes": 51317
+    },
+    {
+      "figure": 3,
+      "file": "topk_diagnostics_row.svg",
+      "url": "https://arxiv.org/html/2611.21020v1/topk_diagnostics_row.svg",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#S4.F3",
+      "sha256": "de08130514710a03c71712ca7957d8f4ea2aa3a352de89472a2906fc5f5c53f7",
+      "bytes": 157098
+    },
+    {
+      "figure": 4,
+      "file": "training_legend.svg",
+      "url": "https://arxiv.org/html/2611.21020v1/training_legend.svg",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#S6.F4",
+      "sha256": "122b0209afb438f6dd9697ae28f7f4f3cc46de203aa829e33a0de22d6f630a51",
+      "bytes": 7561
+    },
+    {
+      "figure": 4,
+      "file": "training_repetition.svg",
+      "url": "https://arxiv.org/html/2611.21020v1/training_repetition.svg",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#S6.F4",
+      "sha256": "ce43c43f4dbf731953c14f77b17b9114d59004fe808b8307f204b6390cde62a0",
+      "bytes": 26108
+    },
+    {
+      "figure": 4,
+      "file": "training_entropy.svg",
+      "url": "https://arxiv.org/html/2611.21020v1/training_entropy.svg",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#S6.F4",
+      "sha256": "4c8fdc979c5b5d42c9d832d9c6d3a167f823fac3b1ae3aaa3aad1a19525b333f",
+      "bytes": 23920
+    },
+    {
+      "figure": 4,
+      "file": "training_loss.svg",
+      "url": "https://arxiv.org/html/2611.21020v1/training_loss.svg",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#S6.F4",
+      "sha256": "17245af6b48b6f5a3aacc6a3cb9f16758a58fcb5da84d9587dbaef8a7e9a6106",
+      "bytes": 24781
+    },
+    {
+      "figure": 5,
+      "file": "logratio_distribution_wrap.svg",
+      "url": "https://arxiv.org/html/2611.21020v1/logratio_distribution_wrap.svg",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#S6.F5",
+      "sha256": "1d9410f929a33f964b8d56a0181705d51c81dad288a6284ed5425b43eab0ee2c",
+      "bytes": 530199
+    },
+    {
+      "figure": 6,
+      "file": "probability_mechanism.svg",
+      "url": "https://arxiv.org/html/2611.21020v1/probability_mechanism.svg",
+      "paper_anchor": "https://arxiv.org/html/2611.21020v1#A2.F6",
+      "sha256": "50237d2b6331c4e8650ba8b818102938c9a8164da269a3719e7e41c0ee9f980e",
+      "bytes": 142051
+    }
+  ],
+  "figure_4_container": {
+    "file": "figure-4-training.svg",
+    "description": "Unchanged native legend and three panel SVGs embedded as data URIs, arranged left to right.",
+    "sha256": "0b779cfad05a4df358950a5e8c2bac6c5178c732a4777c044f14abbcf14ccbab"
+  }
+}

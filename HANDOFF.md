@@ -322,3 +322,12 @@ TTL 为 10 分钟；`CNAME` 文件只有 `sideinn.ink`。HTTPS 由 GitHub Pages 
 ### 2026-11-26：私密笔记
 
 首页「私密笔记」打开静态解锁页。浏览器使用密码解密一个固定大小的加密包，公开文件只包含通用界面、解锁代码和密文。先在本机从仓库外的私密原稿生成并验证 `private/archive.bin`，然后只提交密文。私密标题、目录、正文、下载稿和密码均不得出现在公开文件中。两个公开仓库和公开构建产物均不得加入这些文件。变更后检查未登录访问和正文直链，另确认两个公开站点的旧网页与下载稿均不再提供内容。
+
+### 2026-11-30：SWE-OPD 论文笔记（本地新增）
+
+- 正文 `swe-opd.md`，阅读页 `notes/swe-opd.html`，公式 `assets/swe-opd-formulas.json`；7 章、9 组公式、6 张论文原图与 2 张教学图，首页归入「Agent 与后训练」。独立草稿键为 `study-notes-draft-v1-swe-opd`。
+- 来源固定为 arXiv:2611.21020v1；实验数字按正文表格，明确摘要 Multilingual 基线 41.8 与表中 41.6 的差异，以及 ST 理论未裁剪与实际概率比裁剪的区别。
+- `python3 scripts/swe-opd-lab.py` 用标准库重算附录 B.3 的 102-token 独立 logit 构造及本站三 token 例子，写入 `assets/swe-opd/results.json`。安装 matplotlib 后加 `--plot` 重绘 `support-escape.svg`；`pipeline.svg` 是手工教学重绘。两者均非模型训练复现或论文原图。
+- 手机端图示在局部横向滚动，规则位于 `assets/swe-opd.css`；阅读器共用逻辑未变。已完成 1440 / 520 / 390px 排版、公式、图片、目录、搜索、下载和首页入口检查。本次仅完成本地整理，尚未提交或发布；同工作区原有未提交内容需要独立处理。
+- 用户要求补齐论文原图后，新增 `assets/swe-opd/originals/`：原文 Figure 1–6 的 9 个原始资源及图 4 的本地组合容器；逐图来源、原文锚点与 SHA-256 见 `sources.json`。`python3 scripts/import-swe-opd-figures.py` 可重新导入并生成容器，原始面板以 data URI 原样嵌入。正文按章节放置原图及中文读图提示；图 4 的三个面板从左到右排布，未改绘曲线。更新供 `http://localhost:8000/` 本地阅读，未公开发布。
+- 用户阅读反馈修订：§1.1 加入原图 1 的符号表与五步流程，§1.2 在公式前定义模型、下标及 batch 聚合符号；§1.3 集中比较已有 OPD 与本文贡献，并保留原文 vanilla OPD 的定位。§2.1 将式 3 分为“选候选、算质量、加权汇总”三行，§2.1–2.2 用同一四 token 例子讲解 RKL 与 ST。已逐式补齐其余符号、局部省略及图内记号说明；9 组公式编号和既有章节锚点保留。数值脚本和 `results.json` 新增四 token 算例。

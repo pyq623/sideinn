@@ -1,0 +1,92 @@
+[
+  {
+    "number": 1,
+    "wide": "\\begin{aligned}\ns_\\theta(v)&=\\nabla_\\theta\\log p_\\theta(v),\\\\\n\\mathbb E_{v\\sim p_\\theta}[s_\\theta(v)]\n&=\\sum_v\\nabla_\\theta p_\\theta(v)=0.\n\\end{aligned}",
+    "narrow": "\\begin{aligned}\ns_\\theta(v)&=\\nabla_\\theta\\log p_\\theta(v),\\\\\n\\mathbb E_{v\\sim p_\\theta}[s_\\theta(v)]\n&=\\sum_v\\nabla_\\theta p_\\theta(v)=0.\n\\end{aligned}"
+  },
+  {
+    "number": 2,
+    "wide": "\\begin{aligned}\n\\nabla_\\theta\\mathbb E_{p_\\theta}[R]\n&=\\mathbb E_{p_\\theta}[R\\,s_\\theta],\\\\\n\\mathbb E_{p_\\theta}[(R-b)s_\\theta]\n&=\\mathbb E_{p_\\theta}[R\\,s_\\theta].\n\\end{aligned}",
+    "narrow": "\\begin{aligned}\\nabla_\\theta\\mathbb E_{p_\\theta}[R]&=\\mathbb E_{p_\\theta}[R\\,s_\\theta],\\\\\n\\mathbb E_{p_\\theta}[(R-b)s_\\theta]&=\\mathbb E_{p_\\theta}[R\\,s_\\theta].\\end{aligned}"
+  },
+  {
+    "number": 3,
+    "wide": "m_q=\\mathbb E_{v\\sim q}[s_\\theta(v)]\n=\\sum_v q(v)\\nabla_\\theta\\log p_\\theta(v).",
+    "narrow": "\\begin{aligned}m_q&=\\mathbb E_{v\\sim q}[s_\\theta(v)]\\\\\n&=\\sum_v q(v)\\nabla_\\theta\\log p_\\theta(v).\\end{aligned}"
+  },
+  {
+    "number": 4,
+    "wide": "\\begin{aligned}\ng_{\\rm naive}&=\\mathbb E_q[A\\,s_\\theta],\\\\\n\\mu_A&=\\mathbb E_q[A],\\\\\ng_{\\rm naive}\n&=\\operatorname{Cov}_q(A,s_\\theta)+\\mu_A m_q.\n\\end{aligned}",
+    "narrow": "\\begin{aligned}\ng_{\\rm naive}&=\\mathbb E_q[A\\,s_\\theta],\\\\\n\\mu_A&=\\mathbb E_q[A],\\\\\ng_{\\rm naive}\n&=\\operatorname{Cov}_q(A,s_\\theta)+\\mu_A m_q.\n\\end{aligned}"
+  },
+  {
+    "number": 5,
+    "wide": "\\begin{aligned}\n\\widetilde s_\\theta(a)&=s_\\theta(a)-m_q,\\\\\n\\mathbb E_{a\\sim q}[\\widetilde s_\\theta(a)]&=0,\\\\\ng_{\\rm SC}&=\\mathbb E_q[A\\,\\widetilde s_\\theta]\n=\\operatorname{Cov}_q(A,s_\\theta).\n\\end{aligned}",
+    "narrow": "\\begin{aligned}\n\\widetilde s_\\theta(a)&=s_\\theta(a)-m_q,\\\\\n\\mathbb E_q[\\widetilde s_\\theta]&=0,\\\\\ng_{\\rm SC}&=\\mathbb E_q[A\\,\\widetilde s_\\theta]\\\\\n&=\\operatorname{Cov}_q(A,s_\\theta).\n\\end{aligned}"
+  },
+  {
+    "number": 6,
+    "wide": "\\begin{aligned}\ns_\\theta(a)&=J_\\theta^\\top(e_a-p_\\theta),\\qquad J_\\theta=\\frac{\\partial z_\\theta}{\\partial\\theta},\\\\\n\\widetilde s_z(a)&=(e_a-p_\\theta)-(q-p_\\theta)=e_a-q,\\\\\n\\widetilde s_\\theta(a)&=J_\\theta^\\top(e_a-q).\n\\end{aligned}",
+    "narrow": "\\begin{aligned}\ns_\\theta(a)&=J_\\theta^\\top(e_a-p_\\theta),\\\\\nJ_\\theta&=\\frac{\\partial z_\\theta}{\\partial\\theta},\\\\\n\\widetilde s_z(a)&=(e_a-p_\\theta)-(q-p_\\theta)\\\\\n&=e_a-q,\\\\\n\\widetilde s_\\theta(a)&=J_\\theta^\\top(e_a-q).\n\\end{aligned}"
+  },
+  {
+    "number": 7,
+    "wide": "\\ell_{\\rm SC}\n=-\\operatorname{sg}(A)\n\\left[\\log p_\\theta(a)\n-\\sum_v\\operatorname{sg}(q(v))\\log p_\\theta(v)\\right].",
+    "narrow": "\\begin{aligned}\n\\ell_{\\rm SC}&=-\\operatorname{sg}(A)\\bigl[\\log p_\\theta(a)\\\\\n&\\quad-\\sum_v\\operatorname{sg}(q(v))\\log p_\\theta(v)\\bigr].\n\\end{aligned}"
+  },
+  {
+    "number": 8,
+    "wide": "\\log p_\\theta(a)-\\sum_v q(v)\\log p_\\theta(v)\n=z_\\theta(a)-\\sum_v q(v)z_\\theta(v).",
+    "narrow": "\\begin{aligned}\n&\\log p_\\theta(a)-\\sum_v q(v)\\log p_\\theta(v)\\\\\n&\\quad=z_\\theta(a)-\\sum_v q(v)z_\\theta(v).\n\\end{aligned}"
+  },
+  {
+    "number": 9,
+    "wide": "p=(0.5,0.3,0.2),\\quad\nq=(0.7,0.2,0.1),\\quad\nA=(1,0,-1).",
+    "narrow": "\\begin{aligned}\np&=(0.5,0.3,0.2),\\\\\nq&=(0.7,0.2,0.1),\\\\\nA&=(1,0,-1).\n\\end{aligned}"
+  },
+  {
+    "number": 10,
+    "wide": "\\begin{aligned}\ng_{\\rm naive}\n&=q\\odot A-\\mu_A p=(0.40,-0.18,-0.22),\\\\\ng_{\\rm SC}\n&=q\\odot A-\\mu_A q=(0.28,-0.12,-0.16).\n\\end{aligned}",
+    "narrow": "\\begin{aligned}\ng_{\\rm naive}&=q\\odot A-\\mu_A p\\\\\n&=(0.40,-0.18,-0.22),\\\\\ng_{\\rm SC}&=q\\odot A-\\mu_A q\\\\\n&=(0.28,-0.12,-0.16).\n\\end{aligned}"
+  },
+  {
+    "number": 11,
+    "wide": "\\begin{aligned}\ng_{\\rm IS}&=\\mathbb E_q[rA s_\\theta]=\\mathbb E_p[A s_\\theta],\\\\\ng_{\\rm SC}&=\\operatorname{Cov}_q(A,s_\\theta).\n\\end{aligned}",
+    "narrow": "\\begin{aligned}\ng_{\\rm IS}&=\\mathbb E_q[rA s_\\theta]\\\\\n&=\\mathbb E_p[A s_\\theta],\\\\\ng_{\\rm SC}&=\\operatorname{Cov}_q(A,s_\\theta).\n\\end{aligned}"
+  },
+  {
+    "number": 12,
+    "wide": "\\begin{aligned}\nm_w&=\\sum_v q(v)w(v)s_\\theta(v),\\\\\n\\widetilde u(a)&=w(a)s_\\theta(a)-m_w,\\\\\n\\mathbb E_q[\\widetilde u(a)]&=0.\n\\end{aligned}",
+    "narrow": "\\begin{aligned}\nm_w&=\\sum_v q(v)w(v)s_\\theta(v),\\\\\n\\widetilde u(a)&=w(a)s_\\theta(a)-m_w,\\\\\n\\mathbb E_q[\\widetilde u(a)]&=0.\n\\end{aligned}"
+  },
+  {
+    "number": 13,
+    "wide": "\\ell_{w{\\rm SC}}\n=-\\operatorname{sg}(A)\n\\left[\\operatorname{sg}(w(a))\\log p_\\theta(a)\n-\\sum_v\\operatorname{sg}(q(v)w(v))\\log p_\\theta(v)\\right].",
+    "narrow": "\\begin{aligned}\n\\ell_{w{\\rm SC}}&=-\\operatorname{sg}(A)\\bigl[\\\\\n&\\quad\\operatorname{sg}(w(a))\\log p_\\theta(a)\\\\\n&\\quad-\\sum_v\\operatorname{sg}(q(v)w(v))\\log p_\\theta(v)\\bigr].\n\\end{aligned}"
+  },
+  {
+    "number": 14,
+    "wide": "\\frac{p_\\theta}{q}\n=\\frac{p_\\theta}{p_{\\rm old}}\\,\n \\frac{p_{\\rm old}}{q}.",
+    "narrow": "\\frac{p_\\theta}{q}\n=\\frac{p_\\theta}{p_{\\rm old}}\\,\n \\frac{p_{\\rm old}}{q}."
+  },
+  {
+    "number": 15,
+    "wide": "\\widehat m_q=\\frac1K\\sum_{k=1}^K s_\\theta(b_k),\\qquad\n\\mathbb E[\\widehat m_q]=m_q.",
+    "narrow": "\\begin{aligned}\n\\widehat m_q&=\\frac1K\\sum_{k=1}^K s_\\theta(b_k),\\\\\n\\mathbb E[\\widehat m_q]&=m_q.\n\\end{aligned}"
+  },
+  {
+    "number": 16,
+    "wide": "\\widehat q(v)=\n\\begin{cases}\nq(v),&v\\in\\mathcal H,\\\\\n\\rho p_\\theta(v),&v\\in\\mathcal T,\n\\end{cases}\n\\qquad\n\\rho=\\frac{Q_{\\rm tail}}{P_{\\rm tail}}.",
+    "narrow": "\\begin{aligned}\n\\widehat q(v)&=\n\\begin{cases}\nq(v),&v\\in\\mathcal H,\\\\\n\\rho p_\\theta(v),&v\\in\\mathcal T,\n\\end{cases}\\\\\n\\rho&=\\frac{Q_{\\rm tail}}{P_{\\rm tail}}.\n\\end{aligned}"
+  },
+  {
+    "number": 17,
+    "wide": "m_{\\widehat q}\n=\\sum_{v\\in\\mathcal H}\n\\bigl(q(v)-\\rho p_\\theta(v)\\bigr)s_\\theta(v).",
+    "narrow": "m_{\\widehat q}\n=\\sum_{v\\in\\mathcal H}\n\\bigl(q(v)-\\rho p_\\theta(v)\\bigr)s_\\theta(v)."
+  },
+  {
+    "number": 18,
+    "wide": "m_{\\widehat q}-m_q\n=Q_{\\rm tail}\n\\left(\\mathbb E_{p_{\\mathcal T}}[s_\\theta]\n-\\mathbb E_{q_{\\mathcal T}}[s_\\theta]\\right).",
+    "narrow": "\\begin{aligned}\n&m_{\\widehat q}-m_q\\\\\n&\\quad=Q_{\\rm tail}\\bigl(\\mathbb E_{p_{\\mathcal T}}[s_\\theta]\\\\\n&\\qquad\\qquad-\\mathbb E_{q_{\\mathcal T}}[s_\\theta]\\bigr).\n\\end{aligned}"
+  }
+]

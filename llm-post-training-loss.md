@@ -6,9 +6,15 @@ PPO 从奖励和价值估计得到逐 token 优势，GRPO 从同题答案的组�
 
 ![四种 Loss 的数据流 | 从左到右看样本从哪里来、监督信号是什么、各项怎么汇总。](assets/llm-post-training-loss/loss-map.png)
 
+![手帐 01/11 · 四种后训练 Loss 怎么算？ | 精简手帐总览：一图对照 PPO、GRPO、DPO、OPD 的采样来源与核心更新思路。](assets/llm-post-training-loss/cards/card-01.jpg)
+
+![手帐 02/11 · 四种 loss，四种信号 | 先问样本怎么来，再问拿什么更新；统一按最小化方向书写 $L$，只统计有效回答 token。](assets/llm-post-training-loss/cards/card-02.jpg)
+
 **统一记号。** $x$ 是 prompt，$y$ 是完整回答，$y_t$ 是它的第 $t$ 个 token，$s_t=(x,y_{<t})$ 是生成这个 token 前的上下文。$\pi_\theta$ 是正在训练的策略，$\pi_{\rm old}$ 是生成本轮样本的策略快照，$\pi_{\rm ref}$ 是冻结的参考策略，$\pi_{\rm T}$ 是蒸馏教师。$\pi_m(y_t\mid s_t)$ 表示模型 $m$ 在该前缀给实采 token 的概率，$\pi_m(\cdot\mid s_t)$ 表示整个词表上的分布。$\log$ 用自然对数。下文的 $L$ 都按最小化方向写，$\operatorname{mean}$ 是对标明的样本取算术平均，只统计有效回答 token。
 
 ## PPO · 从奖励到总 Loss
+
+![手帐 03/11 · PPO 训练流程：从生成到更新 | 一个 rollout 批次里的五步链路：旧策略采样 → 奖励打分 → critic 估值 → 倒推优势 → 更新参数。](assets/llm-post-training-loss/cards/card-03.jpg)
 
 **先算优势。** 旧策略生成回答，存下每个实采 token 的 log-prob 和 critic 的价值预测。$u_t$ 是执行第 $t$ 个动作后拿到的奖励。LLM 的整条回答分数通常放在最后一个 token 上，前面的 token 可只有逐步奖励或参考 KL 惩罚。InstructGPT 就在采样奖励里加入对冻结 SFT 策略的逐 token KL 惩罚，再算优势。［[InstructGPT §3.5](https://arxiv.org/pdf/2203.02155)］
 
@@ -21,6 +27,8 @@ $$
 $$
 
 $V_{\rm old}(s_t)$ 是 rollout 时 critic 对前缀后续累计回报的估计，$\gamma$ 是奖励折扣，$\lambda$ 控制广义优势估计（GAE）对后续误差的加权，$\delta_t$ 是一步时序差分（TD）误差，$\hat A_t$ 是估出的优势，$\hat V_t$ 是这里使用的 critic 回归目标。设这一段有 $N$ 个 token，从 $\hat A_{N+1}=0$ 倒推。若回答真正终止，取 $V_{\rm old}(s_{N+1})=0$。若只是截断，可用末尾状态的价值估计补上后续回报。更新时，缓存的旧概率、优势和回归目标都作为固定量。［[GAE 原论文 §3](https://arxiv.org/abs/1506.02438)］
+
+![手帐 04/11 · PPO 手算上半场：优势要从后往前算 | 两步奖励 (0, 2) 配合旧 critic 估值 (1.1, 1.0)，从第 2 步倒推出优势 (0.8, 1.0) 与价值目标 (1.9, 2.0)。](assets/llm-post-training-loss/cards/card-04.jpg)
 
 **再算同一个 token 的概率比。** 用当前策略在已采样的回答上重新前向，取相同前缀、相同 token 的 log-prob。$\rho_t$ 衡量当前策略相对旧策略把这个 token 的概率改成了多少倍。
 
@@ -40,6 +48,8 @@ $$
 ![PPO 正负优势的裁剪曲线 | 横轴是概率比，纵轴是取负前的单 token 裁剪目标。正优势在 1.2 右侧变平，负优势在 0.8 左侧变平。](assets/llm-post-training-loss/ppo-clip.png)
 
 考试常考负优势。若 $\epsilon=0.2$、$\hat A_t=-1$、$\rho_t=0.7$，两项是 $-0.7$ 和 $-0.8$，取 $-0.8$，该 token 的 actor loss 是 $0.8$。正优势在右侧变平，负优势在左侧变平。另一侧仍有梯度，其他样本的更新也可能继续改变这个 token 的概率。
+
+![手帐 05/11 · PPO-Clip：为什么负优势取 −0.8？ | 同一个 token 算原项与裁剪项，先取较小值再取负；正优势右侧变平，负优势左侧变平。](assets/llm-post-training-loss/cards/card-05.jpg)
 
 **最后加 critic 和熵。** 下式用均方误差写一个常见版本。$V_\phi$ 是正在训练的 critic，$\phi$ 是它的参数。固定的回归目标仍是 $\hat V_t=V_{\rm old}(s_t)+\hat A_t$，即采样时的旧估值加上 GAE 优势。$\bar H$ 是当前策略在有效回答前缀上的平均 Shannon 熵，$c_V,c_H\ge0$ 分别加权 value loss 和熵奖励。
 
@@ -61,6 +71,8 @@ $$
 | 2 | 0.33 ÷ 0.30 | 1.10 | 1.10 / 1.10 | 1.10 |
 
 平均后取负，$L_{\rm actor}=-1.03$。如果当前 critic 仍预测 $(1.1,1.0)$，两项平方误差是 $0.64$ 和 $1.00$，所以 $L_V=0.82$。取 $c_V=0.5$、$c_H=0$，总 loss 是 $-1.03+0.5\times0.82=-0.62$。
+
+![手帐 06/11 · PPO 手算下半场：两步算到总 loss | 接第 4 页的优势 (0.8, 1.0)，依次算完 Actor loss (−1.03)、Critic MSE (0.82) 与总损失 (−0.62)。](assets/llm-post-training-loss/cards/card-06.jpg)
 
 ## GRPO · 用同题答案算优势
 
@@ -105,6 +117,8 @@ $$
 
 接着上面的四答案例子，假设每条只有一个 token，当前/旧概率比分别是 $0.7$、$1.0$、$1.3$、$1.1$。取 $\epsilon=0.2$，裁剪目标依次为 $-0.8$、$-1.0$、$1.2$、$1.1$。若参考策略在这四个 token 上的概率与当前策略相同，四项 $k_{i,t}$ 都是 0，平均后取负得到 $L_{\rm GRPO}\approx-0.125$。
 
+![手帐 07/11 · GRPO：同题多答，组内找优势 | 用组内奖励标准化代替 critic，汇总 GRPO 裁剪损失、全词表 KL 与单 token KL 估计。](assets/llm-post-training-loss/cards/card-07.jpg)
+
 ## DPO · 整条回答做偏好对比
 
 每条训练样本包含同一 prompt 的优选回答 $y^+$ 和落选回答 $y^-$。对每条回答，把它的 $N$ 个有效 token 的 log-prob 相加，得到模型 $m$ 的序列 log-prob $\ell_m(y\mid x)$。分别用当前策略和参考策略算。$d(y)$ 是两者之差，表示当前策略相对参考策略的序列 log-prob 增量。
@@ -127,6 +141,8 @@ $$
 
 举例，参考策略对优选 / 落选的序列 log-prob 为 $(-3,-4)$，当前策略为 $(-2,-4.5)$。两边的增量分别是 $+1$、$-0.5$。取 $\beta_{\rm DPO}=1$，得到 $z=1-(-0.5)=1.5$，loss 约 $0.201$。公式推动两个增量的差变大。经典 DPO 直接用固定偏好对训练。［[DPO 原论文式 7](https://arxiv.org/html/2305.18290#S4.E7)］
 
+![手帐 08/11 · DPO：比两条回答的变化 | 对优选与落选回答各自加总 token log-prob，算相对参考策略的增量差，再代入 sigmoid 交叉熵。](assets/llm-post-training-loss/cards/card-08.jpg)
+
 ## OPD · 学生采样，老师逐步给分布
 
 学生策略生成回答。教师和学生在同一批学生访问过的 $s_t$ 上预测下一个 token。下面选常见的 **逐 token reverse KL**，并把采样得到的前缀视为本次更新的固定输入。$p_t(v)=\pi_\theta(v\mid s_t)$ 是学生在前缀 $s_t$ 给词表项 $v$ 的概率，$q_t(v)=\pi_{\rm T}(v\mid s_t)$ 是教师给它的概率，$\mathcal V$ 是双方共享的词表。$D_{\rm KL}$ 衡量第一个分布相对第二个分布的偏离。
@@ -143,6 +159,8 @@ $$
 
 手算时，两项分别是 $0.8\log(0.8/0.5)\approx0.376$ 和 $0.2\log(0.2/0.5)\approx-0.183$，相加约为 $0.193$。若批次只有这一个前缀，这就是 $L_{\rm OPD}$。
 
+![手帐 09/11 · OPD：学生选路，老师给分布 | 师生都在学生走到的同一前缀上预测下一 token，用学生概率加权计算 reverse KL。](assets/llm-post-training-loss/cards/card-09.jpg)
+
 如果只拿到实采 token 上的老师 log-prob，可以用 **采样 token 的策略梯度**。先缓存教师 log-prob 减学生采样 log-prob，得到 $a_t$。$\operatorname{sg}$ 表示停止梯度。训练时让同一个 token 的当前/旧概率比 $\rho_t$ 承担梯度，一种不带 clip 的代理 loss 如下。
 
 $$
@@ -155,3 +173,11 @@ L_{\rm sampled}&=-\operatorname{mean}_{\rm tokens}(\rho_t a_t).
 $$
 
 固定前缀时，若 token 由学生采样策略抽取，这个形式在当前学生等于采样策略的点估计 reverse KL 的梯度。只把采样 token 的学生 log-prob 减老师 log-prob 后直接反传，会漏掉由学生分布加权产生的梯度。OPD 的 on-policy 指前缀来自学生采样，蒸馏距离也可以选 forward KL 等其他形式。［[Thinking Machines Lab · On-Policy Distillation](https://thinkingmachines.ai/blog/on-policy-distillation/) · [GKD 原论文](https://arxiv.org/abs/2306.13649)］
+
+![手帐 10/11 · OPD：老师只给一个词的分数？ | 仅拿到实采 token 的教师 log-prob 时，缓存差值作为固定信号，用当前/旧概率比承担梯度。](assets/llm-post-training-loss/cards/card-10.jpg)
+
+## 考前速查 · 记住比较对象，再写 Loss
+
+复习或面试前，先问清每种方法的**比较对象**（PPO 比旧策略与 critic，GRPO 比同题组内均值，DPO 比优选/落选相对参考的增量，OPD 比学生前缀上的教师分布），再把第 6 页手算遮住独立算一遍，四种公式就能完整复原。
+
+![手帐 11/11 · 考前速查：记住比较对象，再写 loss | 四道高频易错问与考前自测提示，合上笔记即可自检。](assets/llm-post-training-loss/cards/card-11.jpg)

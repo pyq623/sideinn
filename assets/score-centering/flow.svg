@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" role="img" aria-labelledby="title desc">
+<title id="title">Sampler 与 Trainer 怎样通过同一前缀的中心连接</title><desc id="desc">Sampler 用行为分布 q 生成主 token，并记录分布信息；Trainer 用当前参数计算 logprob；两者在相同前缀按 q 计算中心，形成中心化 loss 后回传梯度。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#7d9988" stroke-width="1.5"/></marker></defs>
+<rect width="760" height="640" rx="10" fill="#fffdf9"/>
+<g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" fill="#263c35">
+<text x="36" y="40" font-size="13" letter-spacing="2" fill="#82602d">SIDE INN / SAME PREFIX, DIFFERENT POLICIES</text>
+<rect x="34" y="77" width="328" height="157" rx="10" fill="#fbf3e3" stroke="#d8c39f"/>
+<text x="58" y="111" font-size="14" fill="#82602d">01 / ROLLOUT</text><text x="58" y="149" font-size="28" font-weight="600">Sampler · q</text><text x="58" y="184" font-size="20">生成主 token a ∼ q</text><text x="58" y="213" font-size="17" fill="#62746b">保留同一前缀的行为分布信息</text>
+<rect x="398" y="77" width="328" height="157" rx="10" fill="#eaf3ec" stroke="#b8cbbd"/>
+<text x="422" y="111" font-size="14" fill="#245b4d">02 / RECOMPUTE</text><text x="422" y="149" font-size="28" font-weight="600">Trainer · pθ</text><text x="422" y="184" font-size="20">当前参数计算 log pθ(v)</text><text x="422" y="213" font-size="17" fill="#62746b">logprob 保留可微计算图</text>
+<g stroke="#7d9988" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M198 234V274H315V301"/><path d="M562 234V274H445V301"/></g>
+<rect x="90" y="313" width="580" height="130" rx="10" fill="#fff" stroke="#b8cbbd"/>
+<text x="116" y="347" font-size="14" fill="#245b4d">03 / CENTER UNDER q</text><text x="116" y="384" font-size="24" font-weight="600">选中的 logprob − 词表平均 logprob</text><text x="116" y="419" font-size="20" fill="#62746b">平均按冻结的 q 加权，梯度仍来自 trainer</text>
+<path d="M380 443V478" fill="none" stroke="#7d9988" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="90" y="489" width="580" height="106" rx="10" fill="#245b4d"/>
+<text x="116" y="528" font-size="25" font-weight="600" fill="#fff">乘上冻结的优势 A，正常 backward</text><text x="116" y="565" font-size="20" fill="#d7e8dd">恢复 E_q[centered score] = 0</text>
+<text x="36" y="625" font-size="14" fill="#62746b">中心按词表、按前缀计算。奖励的组内均值无法替代它。</text>
+</g></svg>

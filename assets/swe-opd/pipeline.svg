@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="720" viewBox="0 0 1040 720" role="img" aria-labelledby="title desc">
+ <title id="title">SWE-OPD：轨迹来源与候选监督是两条不同的设计轴</title>
+ <desc id="desc">学生操作仓库，工具日志回到上下文。教师在相同前缀评分。在线持续刷新学生轨迹，离线固定初始轨迹。RKL 评分学生 top-K，ST 评分实际采样 token。只对学生生成内容计算损失。</desc>
+ <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#3e6b61"/></marker></defs>
+ <rect width="1040" height="720" rx="18" fill="#faf9f2"/>
+ <g font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#263d39">
+  <text x="48" y="53" font-size="25" font-weight="700">先让学生走到现场，再让教师评价下一步</text>
+  <text x="48" y="84" font-size="17" fill="#60726b">教学重绘 · 依据 SWE-OPD v1 §4–5 · 非真实运行轨迹</text>
+  <rect x="48" y="117" width="260" height="100" rx="10" fill="#e5efe8" stroke="#a7bfb0"/>
+  <text x="70" y="155" font-size="22" font-weight="600">学生操作仓库</text><text x="70" y="188" font-size="18">搜索 → 修改 → 运行测试</text>
+  <rect x="388" y="117" width="260" height="100" rx="10" fill="#e5efe8" stroke="#a7bfb0"/>
+  <text x="410" y="155" font-size="22" font-weight="600">记录真实前缀</text><text x="410" y="188" font-size="18">回复 + 工具返回 + 报错</text>
+  <rect x="728" y="117" width="264" height="100" rx="10" fill="#f6e9cd" stroke="#d0ba8a"/>
+  <text x="750" y="155" font-size="22" font-weight="600">冻结教师评分</text><text x="750" y="188" font-size="18">同一前缀，不替换学生历史</text>
+  <path d="M313 167H377M653 167H717" fill="none" stroke="#3e6b61" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="48" y="268" font-size="21" font-weight="700">轴一：训练期间是否刷新轨迹？</text>
+  <rect x="48" y="289" width="458" height="132" rx="10" fill="#fff" stroke="#bdcec4"/>
+  <text x="70" y="326" font-size="22" font-weight="600">在线 SWE-OPD</text><text x="70" y="361" font-size="19">当前学生采样 → 教师评分 → 学生更新</text><text x="70" y="395" font-size="17" fill="#60726b">后续批次用更新后的学生产生新历史</text>
+  <rect x="530" y="289" width="462" height="132" rx="10" fill="#fff" stroke="#bdcec4"/>
+  <text x="552" y="326" font-size="22" font-weight="600">离线 SWE-OPD</text><text x="552" y="361" font-size="19">初始学生采样 → 一次评分 → 多次训练</text><text x="552" y="395" font-size="17" fill="#60726b">固定历史；当前学生概率和优势仍会更新</text>
+  <text x="48" y="469" font-size="21" font-weight="700">轴二：每个生成位置使用多少候选信息？</text>
+  <rect x="48" y="490" width="458" height="119" rx="10" fill="#fff" stroke="#bdcec4"/>
+  <text x="70" y="528" font-size="22" font-weight="600">RKL · 学生 top-K 候选</text><text x="70" y="562" font-size="19">集合内权重归一化；log 比用原始概率</text><text x="70" y="590" font-size="17" fill="#60726b">候选集合每次更新重选，主设置 K = 128</text>
+  <rect x="530" y="490" width="462" height="119" rx="10" fill="#fff" stroke="#bdcec4"/>
+  <text x="552" y="528" font-size="22" font-weight="600">ST · 实际采样出的一个 token</text><text x="552" y="562" font-size="19">教师 / 学生 log 比作为停止梯度的优势</text><text x="552" y="590" font-size="17" fill="#60726b">不是 RKL 令 K = 1；需要保存行为概率</text>
+  <rect x="48" y="637" width="944" height="48" rx="8" fill="#e5efe8"/>
+  <text x="70" y="668" font-size="19">共同点：有效失败与截断轨迹仍保留；工具日志只作上下文，loss 只算学生生成位置。</text>
+ </g>
+</svg>

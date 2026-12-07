@@ -1,5 +1,33 @@
 [
   {
+    "id": "swe-opd",
+    "coverLabel": "OPD",
+    "href": "./notes/swe-opd.html",
+    "title": "SWE-OPD · 代码 Agent 的在策略蒸馏",
+    "english": "On-Policy Distillation for Agentic Coding",
+    "category": "Agent 与后训练",
+    "tags": ["OPD", "代码 Agent", "RKL", "离线蒸馏", "支持集逃逸", "手算"],
+    "summary": "逐步读懂论文原图、符号及 RKL / ST 手算，区分已有 OPD 思路与本文贡献，再分析离线成本和支持集逃逸。",
+    "updated": "2026-11-30",
+    "details": "7 章 · 9 组公式 · 6 张论文原图 + 2 张教学图",
+    "coverFooter": "AGENTIC CODING · DISTILLATION",
+    "readLabel": "阅读论文笔记"
+  },
+  {
+    "id": "score-centering",
+    "coverLabel": "SC",
+    "href": "./notes/score-centering.html",
+    "title": "Score Centering · 把 RL 更新里的漂移减掉",
+    "english": "Score Centering for Off-Policy Reinforcement Learning",
+    "category": "Agent 与后训练",
+    "tags": ["Score Centering", "训推不一致", "GRPO", "TIS", "异步 RL", "手算"],
+    "summary": "从 score 零均值推导漂移与中心化，用链式法则讲清反向传播与 surrogate loss；配三 token 手算、交互实验与 top-k 尾部实现边界。",
+    "updated": "2026-12-02",
+    "details": "8 章 · 18 组公式 · 2 张图解 + 10 张公式卡 · 交互实验",
+    "coverFooter": "POST-TRAINING · SCORE CENTERING",
+    "readLabel": "阅读笔记"
+  },
+  {
     "id": "llm-post-training-loss",
     "coverLabel": "LOSS",
     "href": "./notes/llm-post-training-loss.html",
@@ -13,9 +41,9 @@
       "OPD",
       "Loss 手算"
     ],
-    "summary": "用同一套符号比较四种训练信号，手算 PPO 的优势、裁剪和总 loss，并解释 GRPO 的全词表 KL 与单 token 估计。",
-    "updated": "2026-11-27",
-    "details": "4 章 · 12 组公式 · 3 张图解",
+    "summary": "用同一套符号比较四种训练信号，手算 PPO 的优势、裁剪和总 loss，并附 11 张精简公式手帐卡与 GRPO 全词表 / 单 token KL 对比。",
+    "updated": "2026-12-02",
+    "details": "5 章 · 12 组公式 · 3 张图解 + 11 张手帐卡",
     "coverFooter": "POST-TRAINING"
   },
   {

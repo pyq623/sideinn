@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Score Centering 笔记全部 12 张配图集中浏览：10 张精简公式卡片与 2 张原创机制图。">
+ <title>支线客栈 · Score Centering 全部配图（12 张）</title>
+ <link rel="stylesheet" href="../../theme.css?v=20261019">
+ <style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+   margin:0;
+   background:var(--canvas);
+   color:var(--ink);
+   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+   line-height:1.6;
+   -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .topbar{
+   position:sticky;top:0;z-index:20;
+   background:rgba(255,253,249,.92);
+   backdrop-filter:blur(10px);
+   border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+   max-width:1180px;margin:0 auto;padding:12px 20px;
+   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .nav-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .back-btn{
+   display:inline-flex;align-items:center;gap:6px;
+   padding:7px 13px;border-radius:999px;
+   background:var(--surface-green);color:var(--teal);
+   font-size:14px;font-weight:600;border:1px solid var(--border-strong);
+  }
+  .back-btn:hover{background:#dfece2;text-decoration:none}
+  .home-link{font-size:13px;color:var(--muted)}
+
+  .filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .filter-btn{
+   appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);
+   padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;
+   transition:background .15s,color .15s,border-color .15s;
+  }
+  .filter-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+  .filter-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  main{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+  .hero{margin-bottom:26px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+  .hero h1{margin:6px 0 8px;font-size:clamp(24px,3.2vw,32px);line-height:1.25;color:var(--ink)}
+  .hero p{margin:0;color:var(--muted);font-size:15px;max-width:760px}
+
+  .section-head{
+   display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+   margin:28px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);
+  }
+  .section-head h2{margin:0;font-size:19px;color:var(--ink)}
+  .section-head span{font-size:13px;color:var(--muted)}
+
+  .grid{
+   display:grid;
+   grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+   gap:18px;
+  }
+  .grid.diagrams{
+   grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  }
+  .card{
+   background:var(--paper);
+   border:1px solid var(--line);
+   border-radius:12px;
+   overflow:hidden;
+   display:flex;flex-direction:column;
+   box-shadow:0 2px 10px rgba(38,60,53,.04);
+   transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .card:hover{
+   transform:translateY(-2px);
+   box-shadow:0 8px 24px rgba(38,60,53,.09);
+   border-color:var(--border-strong);
+  }
+  .thumb-btn{
+   display:block;width:100%;padding:0;border:0;background:var(--surface-soft);
+   cursor:zoom-in;position:relative;overflow:hidden;
+  }
+  .card.portrait .thumb-btn{aspect-ratio:3 / 4}
+  .card.diagram .thumb-btn{aspect-ratio:16 / 10;padding:12px;background:#fff}
+  .thumb-btn img{
+   display:block;width:100%;height:100%;object-fit:contain;
+  }
+  .badge{
+   display:inline-block;
+   background:var(--surface-green);color:var(--teal);
+   font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+   letter-spacing:.03em;border:1px solid var(--border-strong);
+  }
+  .card.diagram .badge{background:var(--surface-warm);color:var(--gold-ink);border-color:#e2cfa8}
+  .card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+  .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card-title{margin:0;font-size:15px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .card-desc{margin:0;font-size:13px;color:var(--muted);line-height:1.5;flex:1}
+  .card-foot{
+   display:flex;align-items:center;justify-content:space-between;gap:8px;
+   margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;
+  }
+  .card-foot .chap{color:var(--gold-ink);font-weight:600}
+  .card-foot a{font-weight:600;white-space:nowrap}
+
+  .hidden{display:none!important}
+
+  /* Lightbox */
+  .lightbox{
+   position:fixed;inset:0;z-index:100;
+   background:rgba(18,28,25,.88);
+   display:flex;flex-direction:column;align-items:center;justify-content:center;
+   padding:16px;
+  }
+  .lightbox[hidden]{display:none}
+  .lb-bar{
+   width:min(1040px,100%);
+   display:flex;align-items:center;justify-content:space-between;gap:12px;
+   color:#f3f7f4;margin-bottom:10px;font-size:14px;
+  }
+  .lb-meta{display:flex;align-items:center;gap:10px;min-width:0}
+  .lb-counter{
+   background:rgba(255,255,255,.14);padding:3px 10px;border-radius:999px;
+   font-size:12px;font-weight:700;white-space:nowrap;
+  }
+  .lb-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lb-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lb-btn{
+   appearance:none;border:1px solid rgba(255,255,255,.25);
+   background:rgba(255,255,255,.1);color:#fff;
+   padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer;
+   text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+  }
+  .lb-btn:hover{background:rgba(255,255,255,.22);text-decoration:none}
+
+  .lb-stage{
+   position:relative;width:min(1040px,100%);flex:1;min-height:0;
+   display:flex;align-items:center;justify-content:center;
+  }
+  .lb-stage img{
+   max-width:100%;max-height:calc(100vh - 150px);
+   object-fit:contain;border-radius:10px;background:#fff;
+   box-shadow:0 16px 48px rgba(0,0,0,.45);
+  }
+  .lb-nav{
+   position:absolute;top:50%;transform:translateY(-50%);
+   width:42px;height:42px;border-radius:999px;
+   border:1px solid rgba(255,255,255,.28);
+   background:rgba(18,28,25,.65);color:#fff;font-size:20px;
+   cursor:pointer;display:grid;place-items:center;
+  }
+  .lb-nav:hover{background:rgba(36,91,77,.9)}
+  .lb-prev{left:8px}
+  .lb-next{right:8px}
+  .lb-caption{
+   width:min(860px,100%);margin-top:10px;text-align:center;
+   color:#dce5df;font-size:13px;line-height:1.5;
+  }
+
+  footer{
+   margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+   text-align:center;color:var(--muted);font-size:13px;
+  }
+
+  @media (max-width:600px){
+   .topbar-inner{padding:10px 14px}
+   main{padding:20px 14px 48px}
+   .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+   .grid.diagrams{grid-template-columns:1fr}
+   .lb-nav{width:36px;height:36px;font-size:18px}
+   .lb-title{display:none}
+  }
+ </style>
+</head>
+<body>
+ <header class="topbar">
+  <div class="topbar-inner">
+   <div class="nav-left">
+    <a class="back-btn" href="../../notes/score-centering.html">← 返回 Score Centering 笔记</a>
+    <a class="home-link" href="../../">支线客栈首页</a>
+   </div>
+   <div class="filters" role="tablist" aria-label="图片分类筛选">
+    <button class="filter-btn active" type="button" data-filter="all" aria-selected="true">全部（12）</button>
+    <button class="filter-btn" type="button" data-filter="card" aria-selected="false">公式卡片（10）</button>
+    <button class="filter-btn" type="button" data-filter="diagram" aria-selected="false">原创机制图（2）</button>
+   </div>
+  </div>
+ </header>
+
+ <main>
+  <section class="hero">
+   <div class="eyebrow">SCORE CENTERING · FIGURE GALLERY</div>
+   <h1>Score Centering 全部配图总览</h1>
+   <p>集中展示《Score Centering：把 RL 更新里的漂移减掉》中的 10 张精简公式卡片与 2 张原创机制图。点击任意图片可放大并按键盘 ← / → 连续翻页。</p>
+  </section>
+
+  <section id="sec-cards" data-group="card">
+   <div class="section-head">
+    <h2>精简公式卡片（01 / 10 – 10 / 10）</h2>
+    <span>960×1280 · 按笔记阅读顺序排列</span>
+   </div>
+   <div class="grid" id="grid-cards"></div>
+  </section>
+
+  <section id="sec-diagrams" data-group="diagram">
+   <div class="section-head">
+    <h2>原创机制图（SVG）</h2>
+    <span>采样链路与 logits 中心化示意</span>
+   </div>
+   <div class="grid diagrams" id="grid-diagrams"></div>
+  </section>
+
+  <footer>
+   支线客栈 · <a href="../../notes/score-centering.html">返回正文阅读</a> · <a href="./lab.html">双 token 漂移交互实验 ↗</a>
+  </footer>
+ </main>
+
+ <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <div class="lb-bar">
+   <div class="lb-meta">
+    <span class="lb-counter" id="lb-counter">1 / 12</span>
+    <span class="lb-title" id="lb-title"></span>
+   </div>
+   <div class="lb-actions">
+    <a class="lb-btn" id="lb-raw" href="#" target="_blank" rel="noopener">查看原图 ↗</a>
+    <button class="lb-btn" id="lb-close" type="button" aria-label="关闭预览">关闭 (Esc)</button>
+   </div>
+  </div>
+  <div class="lb-stage">
+   <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="上一张">‹</button>
+   <img id="lb-img" src="" alt="">
+   <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="下一张">›</button>
+  </div>
+  <div class="lb-caption" id="lb-caption"></div>
+ </div>
+
+ <script>
+  const ITEMS = [
+   {
+    group: 'card', badge: '01 / 10', chapter: '引言封面',
+    src: './cards/card-01.jpg',
+    title: 'Score Centering 怎么把漂移减掉？',
+    desc: '专题图解封面：四组手绘插画一图串联 Mismatch（双引擎差异）、Drift（公共奖励漂移）、Centering（拉回零均值）与 TIS / Top-k 近似。'
+   },
+   {
+    group: 'card', badge: '02 / 10', chapter: '第 1.1 节',
+    src: './cards/card-02.jpg',
+    title: '一张卡认全所有符号',
+    desc: '汇总 Sampler q、Trainer p_θ、Score s_θ、stop-gradient 及 on/off-policy、mismatch、drift 定义。'
+   },
+   {
+    group: 'card', badge: '03 / 10', chapter: '第 1.2 节',
+    src: './cards/card-03.jpg',
+    title: '为什么 On-policy 天然零均值？',
+    desc: '总概率恒为 1 推出零均值与 baseline 不变性：所有奖励同加 +5 不改变期望更新方向。'
+   },
+   {
+    group: 'card', badge: '04 / 10', chapter: '第 2 章',
+    src: './cards/card-04.jpg',
+    title: '换了分布 q，漂移怎么来？',
+    desc: '拆解普通梯度为「纯相对信号 + 漂移」，配两词手算例（+0.1 ≠ 0）与 GRPO 组均值为何不够。'
+   },
+   {
+    group: 'card', badge: '05 / 10', chapter: '第 3.2 节',
+    src: './cards/card-05.jpg',
+    title: 'p 消掉了，反向传播走哪？',
+    desc: '用链式法则与流程图说明：eₐ − q 通过 Trainer 的 Jacobian J_θᵀ 回传更新 θ，q 全程冻结。'
+   },
+   {
+    group: 'card', badge: '06 / 10', chapter: '第 3.3 节',
+    src: './cards/card-06.jpg',
+    title: '一个标量 Loss 搞定反传',
+    desc: '对照式 7 代理损失与式 8 logit 等价形式，标红「千万别把中心项整个 .detach()」的实现坑。'
+   },
+   {
+    group: 'card', badge: '07 / 10', chapter: '第 4.1 节',
+    src: './cards/card-07.jpg',
+    title: '用数字看见漂移消失',
+    desc: '三词手算对比普通更新、SC 与完整 IS 在全体 +5 与常数奖励下的表现。'
+   },
+   {
+    group: 'card', badge: '08 / 10', chapter: '第 5 章',
+    src: './cards/card-08.jpg',
+    title: '先加权，再中心化',
+    desc: 'TIS + SC 的正确顺序、可微代理损失，以及工程里三份概率两个 ratio 的拆解。'
+   },
+   {
+    group: 'card', badge: '09 / 10', chapter: '第 6.3 节',
+    src: './cards/card-09.jpg',
+    title: '全词表太贵，怎么近似？',
+    desc: '对比 Alternative tokens 蒙特卡洛估计与 Top-k 头部保真 + 尾部质量缩放及残差公式。'
+   },
+   {
+    group: 'card', badge: '10 / 10', chapter: '第 8.3 节',
+    src: './cards/card-10.jpg',
+    title: '四问三边界，记住就全懂',
+    desc: '考前速查：四道高频易错问与三条必记适用边界（含 RSC 延伸）。'
+   },
+   {
+    group: 'diagram', badge: '图 1 · SVG', chapter: '第 1.1 节',
+    src: './flow.svg',
+    title: '从采样到参数更新',
+    desc: '本站原创机制图。SC 的词表期望发生在同一前缀的行为分布 q 上，不是跨 batch 的奖励平均。'
+   },
+   {
+    group: 'diagram', badge: '图 2 · SVG', chapter: '第 3.2 节',
+    src: './centers.svg',
+    title: '两个中心的差',
+    desc: '本站原创图解。普通 score 在 logits 空间以 p 为中心，样本却来自 q；减去 q − p 后得到 eₐ − q，再经 trainer 的 Jacobian 回传到参数 θ。'
+   }
+  ];
+
+  const gridCards = document.getElementById('grid-cards');
+  const gridDiagrams = document.getElementById('grid-diagrams');
+
+  ITEMS.forEach((item, idx) => {
+   const art = document.createElement('article');
+   art.className = `card ${item.group === 'card' ? 'portrait' : 'diagram'}`;
+   art.innerHTML = `
+    <button class="thumb-btn" type="button" data-idx="${idx}" aria-label="放大查看：${item.title}">
+     <img src="${item.src}" alt="${item.title}" loading="${idx < 4 ? 'eager' : 'lazy'}">
+    </button>
+    <div class="card-body">
+     <div class="card-meta"><span class="badge">${item.badge}</span><span class="chap">${item.chapter}</span></div>
+     <h3 class="card-title">${item.title}</h3>
+     <p class="card-desc">${item.desc}</p>
+     <div class="card-foot">
+      <span>点击图片放大翻页</span>
+      <a href="${item.src}" target="_blank" rel="noopener">查看原图 ↗</a>
+     </div>
+    </div>
+   `;
+   (item.group === 'card' ? gridCards : gridDiagrams).appendChild(art);
+  });
+
+  // Filtering
+  const filterBtns = [...document.querySelectorAll('.filter-btn')];
+  const secCards = document.getElementById('sec-cards');
+  const secDiagrams = document.getElementById('sec-diagrams');
+  let activeFilter = 'all';
+
+  function visibleIndices() {
+   return ITEMS.map((it, i) => (activeFilter === 'all' || it.group === activeFilter) ? i : -1).filter(i => i >= 0);
+  }
+
+  filterBtns.forEach(btn => {
+   btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    filterBtns.forEach(b => {
+     const on = b === btn;
+     b.classList.toggle('active', on);
+     b.setAttribute('aria-selected', String(on));
+    });
+    secCards.classList.toggle('hidden', activeFilter === 'diagram');
+    secDiagrams.classList.toggle('hidden', activeFilter === 'card');
+   });
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCounter = document.getElementById('lb-counter');
+  const lbTitle = document.getElementById('lb-title');
+  const lbCaption = document.getElementById('lb-caption');
+  const lbRaw = document.getElementById('lb-raw');
+  let currentIdx = 0;
+
+  function openLightbox(idx) {
+   currentIdx = idx;
+   const vis = visibleIndices();
+   const pos = Math.max(0, vis.indexOf(idx));
+   const item = ITEMS[idx];
+   lbImg.src = item.src;
+   lbImg.alt = item.title;
+   lbCounter.textContent = `${pos + 1} / ${vis.length} · ${item.badge}`;
+   lbTitle.textContent = item.title;
+   lbCaption.textContent = item.desc;
+   lbRaw.href = item.src;
+   lb.hidden = false;
+   document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+   lb.hidden = true;
+   document.body.style.overflow = '';
+  }
+
+  function stepLightbox(delta) {
+   const vis = visibleIndices();
+   const pos = vis.indexOf(currentIdx);
+   const nextPos = (pos + delta + vis.length) % vis.length;
+   openLightbox(vis[nextPos]);
+  }
+
+  document.addEventListener('click', e => {
+   const btn = e.target.closest('.thumb-btn');
+   if (btn) openLightbox(Number(btn.dataset.idx));
+  });
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-prev').addEventListener('click', () => stepLightbox(-1));
+  document.getElementById('lb-next').addEventListener('click', () => stepLightbox(1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+   if (lb.hidden) return;
+   if (e.key === 'Escape') closeLightbox();
+   else if (e.key === 'ArrowLeft') stepLightbox(-1);
+   else if (e.key === 'ArrowRight') stepLightbox(1);
+  });
+ </script>
+</body>
+</html>
